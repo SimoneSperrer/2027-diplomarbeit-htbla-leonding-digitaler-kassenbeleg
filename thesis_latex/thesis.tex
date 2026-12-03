@@ -25,7 +25,7 @@
 \begin{document}
 \bstctlcite{IEEEexample:BSTcontrol}
 \newcommand{\reminder}[1]
-{ \textcolor{red}{<[{\bf\marginpar{\mbox{$<==$}} #1 }]>} }
+{ \textcolor{red}{<[{\bfseries\marginpar{\mbox{$<==$}} #1 }]>} }
 \newcommand{\icode}[1]{\lstinline$#1$}
 %\urlstyle{same}
 %\setstretch{1.5}
@@ -64,19 +64,41 @@
 % content chapters: adapt, add or remove as needed
 % use \langselect{German}{English} or simply write the title in the thesis language
 \begin{spacing}{1}
-\chapter{\langselect{Umfeldanalyse}{Related Work}}
+\chapter{Umfeldanalyse}\label{chapter:umfeldanalyse}
 \end{spacing}
-\input{./sections/related_work}
+\input{./sections/umfeldanalyse}
 
 \begin{spacing}{1}
-\chapter{\langselect{Technologien}{Technologies}}\label{chapter:tech}
+\chapter{Anforderungen}\label{chapter:anforderungen}
 \end{spacing}
-\input{./sections/technologies}
+\input{./sections/anforderungen}
 
 \begin{spacing}{1}
-\chapter{\langselect{Umsetzung}{Implementation}}\label{chapter:implementation}
+\chapter{Technologieentscheidungen}\label{chapter:tech}
 \end{spacing}
-\input{./sections/implementation}
+\input{./sections/technologien}
+
+\begin{spacing}{1}
+\chapter{Architektur und Umsetzung}\label{chapter:umsetzung}
+\end{spacing}
+\input{./sections/umsetzung}
+
+% Arbeitstitel: nach Festlegung der Fragestellung umbenennen
+\begin{spacing}{1}
+\chapter{Evaluierung im Backend}\label{chapter:eval-backend}
+\end{spacing}
+\input{./sections/evaluierung_backend}
+
+% Arbeitstitel: nach Festlegung der Fragestellung umbenennen
+\begin{spacing}{1}
+\chapter{Evaluierung im Frontend}\label{chapter:eval-frontend}
+\end{spacing}
+\input{./sections/evaluierung_frontend}
+
+\begin{spacing}{1}
+\chapter{Benutzerhandbuch}\label{chapter:handbuch}
+\end{spacing}
+\input{./sections/benutzerhandbuch}
 
 \begin{spacing}{1}
 \chapter{\langselect{Zusammenfassung}{Summary}}\label{chapter:summary} % fixed chapter

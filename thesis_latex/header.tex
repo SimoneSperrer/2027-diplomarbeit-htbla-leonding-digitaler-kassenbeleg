@@ -1,5 +1,5 @@
 % selects the first argument for German, the second for English thesis language
-\def\germanthesislang{de}
+\long\def\germanthesislang{de} % \long, because \newcommand in global-const.tex defines \thesislang as \long; otherwise \ifx never matches
 \ifx\thesislang\germanthesislang
 	\newcommand{\langselect}[2]{#1}
 \else
