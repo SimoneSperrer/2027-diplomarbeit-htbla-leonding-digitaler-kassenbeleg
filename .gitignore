@@ -1,0 +1,7 @@
+# IntelliJ / JetBrains
+.idea/
+*.iml
+
+# System files
+.DS_Store
+Thumbs.db

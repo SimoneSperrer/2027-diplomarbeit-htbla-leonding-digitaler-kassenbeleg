@@ -1,0 +1,7 @@
+PWD /media/miriam/700GB/Diplomarbeit/2027-diplomarbeit-htbla-leonding-digitaler-kassenbeleg/thesis_latex/sections
+INPUT /etc/texmf/web2c/texmf.cnf
+INPUT /usr/share/texmf/web2c/texmf.cnf
+INPUT /usr/share/texlive/texmf-dist/web2c/texmf.cnf
+INPUT /var/lib/texmf/web2c/pdftex/pdflatex.fmt
+INPUT evaluierung_frontend.tex
+OUTPUT /media/miriam/700GB/Diplomarbeit/2027-diplomarbeit-htbla-leonding-digitaler-kassenbeleg/out/evaluierung_frontend.log
