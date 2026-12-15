@@ -1,6 +1,9 @@
 % selects the first argument for German, the second for English thesis language
-\long\def\germanthesislang{de} % \long, because \newcommand in global-const.tex defines \thesislang as \long; otherwise \ifx never matches
-\ifx\thesislang\germanthesislang
+% \edef copies the value into a plain macro, so the comparison works no matter whether
+% \newcommand defined \thesislang as \long (older LaTeX) or not (LaTeX 2025-11 and later)
+\edef\currentthesislang{\thesislang}
+\def\germanthesislang{de}
+\ifx\currentthesislang\germanthesislang
 	\newcommand{\langselect}[2]{#1}
 \else
 	\newcommand{\langselect}[2]{#2}
