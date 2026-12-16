@@ -5,14 +5,26 @@
 \end{spacing}
 \begin{wrapfigure}{r}{0.3\textwidth}
     \begin{center}
-      \includegraphics[width=0.2\textwidth]{pics/question_mark.png}
+      \includegraphics[width=0.2\textwidth]{pics/digital_receipt_phone.png}
     \end{center}
 \end{wrapfigure}
-Brief summary of our amazing work. In English.
-This is the only time we have to include a picture within the text.
-The picture should somehow represent your thesis.
-This is untypical for scientific work but required by the powers that are.
-\lipsum[6]
+Since October 1, 2026, making sales receipts available digitally on site, for example via a QR code, has been sufficient for businesses in Austria to meet their obligation to issue receipts.
+However, paper receipts are still the norm.
+These generate waste and are easily lost, so they are often unavailable for exchanges or warranty claims.
+The aim of this thesis was to develop a system for digital receipts in collaboration with BMD Systemhaus GesmbH.
+
+When a receipt is generated, the cash register sends the data to the backend and receives a link and a QR code in return, which are provided to the customers.
+Both lead to the web application, where the receipt can be viewed, downloaded as a PDF, or forwarded.
+The backend is based on Quarkus (Java) and PostgreSQL, stores the receipts, and generates the QR code and the PDF.
+The Angular frontend displays the receipts.
+A dummy cash register simulates a real one.
+
+A distinctive feature of the project is that cash register operators can personalize their receipts.
+In a dedicated interface, they can specify a logo, company details, and an accent color, as well as place image and text elements.
+
+The result is a functional prototype that covers the entire process from the cash register to the display of the receipt on a mobile device, including PDF generation.
+Automated tests verify its functionality.
+% TODO: add the most important evaluation result (backend and frontend), same content as in the German version
 \newpage
 \selectlanguage{ngerman}
 \begin{spacing}{1}
@@ -20,13 +32,24 @@ This is untypical for scientific work but required by the powers that are.
 \end{spacing}
 \begin{wrapfigure}{r}{0.3\textwidth}
     \begin{center}
-      \includegraphics[width=0.2\textwidth]{pics/question_mark.png}
+      \includegraphics[width=0.2\textwidth]{pics/digital_receipt_phone.png}
     \end{center}
 \end{wrapfigure}
-Zusammenfassung unserer genialen Arbeit. Auf Deutsch.
-Das ist das einzige Mal, dass eine Grafik in den Textfluss eingebunden wird.
-Die gewählte Grafik soll irgendwie eure Arbeit repräsentieren.
-Das ist ungewöhnlich für eine wissenschaftliche Arbeit aber eine Anforderung der Obrigkeit.
-\emph{Bitte auf keinen Fall mit der Zusammenfassung verwechseln, die den Abschluss der Arbeit bildet!}
-\lipsum[6]
+Seit dem 1. Oktober 2026 genügt es in Österreich zur Erfüllung der Belegerteilungspflicht, wenn Unternehmen Kassenbelege vor Ort digital zum Auslesen bereitstellen, etwa über einen QR-Code.
+Bisher überwiegen jedoch Papierbelege.
+Diese verursachen Abfall und gehen leicht verloren, sodass sie bei einem Umtausch oder Garantiefall oft nicht mehr auffindbar sind.
+Ziel dieser Diplomarbeit war es, in Zusammenarbeit mit der BMD Systemhaus GesmbH ein System für digitale Kassenbelege zu entwickeln.
+
+Die Kasse sendet beim Erstellen des Belegs die Daten an das Backend und erhält einen Link und einen QR-Code zurück, die den Kundinnen und Kunden bereitgestellt werden.
+Beide führen zur Webanwendung, in der sich der Beleg ansehen, als PDF herunterladen oder weiterleiten lässt.
+Das Backend basiert auf Quarkus (Java) und PostgreSQL, speichert die Belege und erzeugt QR-Code und PDF.
+Das Angular-Frontend stellt die Belege dar.
+Eine Dummy-Kasse bildet eine echte Registrierkasse nach.
+
+Eine Besonderheit des Projekts ist, dass Kassenbetreiberinnen und Kassenbetreiber ihre Belege personalisieren können.
+In einer eigenen Oberfläche lassen sich Logo, Firmendaten und Akzentfarbe festlegen sowie Bild- und Textelemente platzieren.
+
+Das Ergebnis ist ein funktionsfähiger Prototyp, der den gesamten Ablauf von der Kasse bis zur Anzeige des Belegs auf dem Mobilgerät einschließlich PDF-Erstellung abdeckt.
+Automatisierte Tests prüfen seine Funktionalität.
+% TODO: wichtigstes Ergebnis der Evaluierung von Backend und Frontend ergänzen
 \langselect{\selectlanguage{ngerman}}{\selectlanguage{english}}
