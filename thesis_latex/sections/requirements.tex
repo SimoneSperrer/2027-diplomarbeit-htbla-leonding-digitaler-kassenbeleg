@@ -1,8 +1,434 @@
+Bevor ein System entworfen und umgesetzt werden kann, muss feststehen, was es
+leisten soll. Dieses Kapitel beschreibt die Anforderungen an den digitalen
+Kassenbeleg. Grundlage dafür sind die Vorgaben des Projektpartners BMD sowie der
+in Kapitel~\ref{chapter:umfeldanalyse} beschriebene rechtliche Rahmen, insbesondere
+die Pflichtangaben eines Belegs nach der \gls{rksv}~\cite{RKSV}.
+
+Die Anforderungen werden aus zwei Blickwinkeln betrachtet. Zunächst stehen die
+Personen im Mittelpunkt, die das System verwenden: Abschnitt~\ref{sec:anf:usecases}
+stellt die beteiligten Rollen vor und beschreibt in Form von Use Cases und
+User Stories, welche Aufgaben sie mit dem System erledigen wollen und woran sich
+erkennen lässt, dass eine Anforderung erfüllt ist. Anschließend folgt die
+technische Sicht: Abschnitt~\ref{sec:anf:schnittstelle} legt fest, wie die Kasse
+die Rechnungsdaten an das System übergibt, und fasst die Anforderungen an das
+Gesamtsystem zusammen.
+
+Die Anforderungen in diesem Kapitel beschreiben, \emph{was} das System können
+muss, nicht \emph{wie} es umgesetzt wird. Die Wahl der Technologien folgt in
+Kapitel~\ref{chapter:tech}, Architektur und Umsetzung in
+Kapitel~\ref{chapter:umsetzung}. In der Evaluierung (Kapitel~\ref{chapter:eval-backend}
+und~\ref{chapter:eval-frontend}) werden die Anforderungen
+wieder aufgegriffen, um zu prüfen, ob sie erfüllt wurden.
+
+
+
 \section{Rollen, Use Cases und User Stories}\label{sec:anf:usecases}
 \setauthor{\firstauthor}
-% Inhalt folgt.
+
+Dieser Abschnitt beschreibt die fachlichen Anforderungen an den digitalen Kassenbeleg aus Sicht der Personen, die das System verwenden.
+Zunächst werden die beteiligten Rollen vorgestellt.
+Darauf aufbauend zeigen Use Cases, welche Aufgaben diese Rollen mit dem System erledigen.
+Die User Stories schließlich zerlegen diese Aufgaben in einzelne, überprüfbare Anforderungen, wie sie während der Entwicklung umgesetzt wurden.
+Technische Anforderungen an die Schnittstelle zur Kasse und an das Gesamtsystem werden in Abschnitt~\ref{sec:anf:schnittstelle} behandelt.
+
+% ---------------------------------------------------------------------------
+\subsection{Rollen}\label{sec:anf:rollen}
+
+Am digitalen Kassenbeleg sind drei Rollen beteiligt, die auf unterschiedliche Weise mit dem System in Berührung kommen.
+Die Auswahl dieser drei Rollen ergibt sich direkt aus dem Ablauf eines digitalen Belegs: Ein Unternehmen betreibt die Kasse und gestaltet den Beleg, das Kassenpersonal gibt ihn beim Verkauf aus, und die Kundschaft ruft ihn ab.
+Tabelle~\ref{tab:anf:rollen} fasst die Rollen zusammen.
+
+\begin{table}[htbp]
+	\centering
+	\small
+	\caption{Rollen im System}\label{tab:anf:rollen}
+	\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.2cm}@{}}
+		\toprule
+		\textbf{Rolle} & \textbf{Beschreibung} & \textbf{Ziel} \\
+		\midrule
+		Kund:in &
+		Person, die im Geschäft einkauft und den Beleg digital statt auf Papier erhält. Sie benötigt kein Konto und ruft den Beleg über einen QR-Code im Browser ihres Smartphones auf. &
+		Den Beleg jederzeit ansehen, aufbewahren und weitergeben können. \\
+		\addlinespace
+		Kassierer:in &
+		Person, die an der Kasse einen Verkauf abschließt und den Beleg ausstellt. Die Kasse ist über einen Firmencode einem Unternehmen zugeordnet. &
+		Den Beleg schnell und ohne Zusatzaufwand an die Kundschaft übergeben. \\
+		\addlinespace
+		Kassenbetreiber:in &
+		Unternehmen, das die Kasse betreibt. Es besitzt ein Konto im System, gestaltet das Aussehen seiner Belege und behält den Überblick über die ausgestellten Belege. &
+		Belege im eigenen Erscheinungsbild ausgeben und alle Verkäufe nachvollziehen. \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+Die drei Rollen unterscheiden sich vor allem darin, wie sie auf das System zugreifen und welche Verantwortlichkeiten sie tragen.
+Kund:innen kommen ausschließlich über den QR-Code und ohne Konto zum Beleg, damit der Abruf im Alltag möglichst niederschwellig bleibt.
+Kassierer:innen arbeiten an der Kasse, die über den Firmencode einem Unternehmen zugeordnet ist, und lösen die Belegausstellung im laufenden Verkaufsvorgang aus.
+Nur Kassenbetreiber:innen besitzen ein eigenes Konto, über das sie Beleg-Designs gestalten, verwalten und ausgestellte Belege einsehen.
+
+Da im Projekt keine echte Registrierkasse zur Verfügung stand, wird die Rolle der Kassierer:innen durch eine simulierte Kasse, die Dummy-Kasse, abgebildet.
+Sie sendet Beispielrechnungen im selben Format an das System, wie es eine Kasse tun würde.
+Die Anforderungen an diese Rolle gelten daher unabhängig davon, ob später eine Kasse angebunden wird.
+
+% ---------------------------------------------------------------------------
+\subsection{Use Cases}\label{sec:anf:uc}
+
+Abbildung~\ref{fig:anf:usecases} zeigt die Use Cases des Systems und die Rollen, die sie ausführen.
+Die Use Cases UC1 bis UC3 bilden den Hauptablauf vom Verkauf bis zum Beleg in der Hand der Kundschaft ab.
+UC4 bis UC7 betreffen die Verwaltung durch die Kassenbetreiber:innen und setzen eine Anmeldung voraus.
+In der Umsetzung trennen diese Gruppen damit den laufenden Belegfluss von der administrativen Konfiguration und Belegübersicht.
+
+% PlantUML-Diagramm: wird beim Build mit -shell-escape erzeugt (siehe latexmkrc)
+\plantumlset{caption={Use-Case-Diagramm des digitalen Kassenbelegs}, label={fig:anf:usecases}, float=htbp}
+\begin{plantuml}
+@startuml
+skinparam dpi 300
+left to right direction
+skinparam shadowing false
+skinparam rectangle {
+  RoundCorner 12
+}
+actor "Kassierer:in" as K
+actor "Kund:in" as C
+actor "Kassen-\nbetreiber:in" as B
+rectangle "Digitaler Kassenbeleg" {
+  usecase "UC1\nBeleg ausstellen" as UC1 #E6E2FA;line:5A4CC2
+  usecase "UC2\nBeleg abrufen\nund ansehen" as UC2 #E6E2FA;line:5A4CC2
+  usecase "UC3\nBeleg herunterladen\noder teilen" as UC3 #E6E2FA;line:5A4CC2
+  usecase "UC4\nRegistrieren\nund anmelden" as UC4 #DDF1E7;line:1F7A55
+  usecase "UC5\nBeleg-Design gestalten" as UC5 #DDF1E7;line:1F7A55
+  usecase "UC6\nBeleg-Designs verwalten" as UC6 #DDF1E7;line:1F7A55
+  usecase "UC7\nAusgestellte Belege\neinsehen" as UC7 #DDF1E7;line:1F7A55
+}
+K -- UC1
+C -- UC2
+C -- UC3
+UC3 .> UC2 : <<extend>>
+' unsichtbare Verbindungen: UC4 bis UC7 bilden die rechte Spalte
+UC1 -[hidden]- UC4
+UC2 -[hidden]- UC5
+UC3 -[hidden]- UC6
+UC3 -[hidden]- UC7
+UC4 -- B
+UC5 -- B
+UC6 -- B
+UC7 -- B
+@enduml
+\end{plantuml}
+
+Tabelle~\ref{tab:anf:usecases} gibt einen Überblick über alle Use Cases.
+Dabei erweitert UC3 den Use Case UC2 über eine «extend»-Beziehung, weil das Herunterladen oder Teilen erst nach dem Aufrufen und Ansehen des Belegs sinnvoll möglich ist.
+
+\begin{table}[htbp]
+	\centering
+	\small
+	\caption{Übersicht der Use Cases}\label{tab:anf:usecases}
+	\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X@{}}
+		\toprule
+		\textbf{ID} & \textbf{Use Case} & \textbf{Akteur} & \textbf{Kurzbeschreibung} \\
+		\midrule
+		UC1 & Beleg ausstellen & Kassierer:in & Die Rechnung wird von der Kasse an das System gesendet; die Kasse zeigt einen QR-Code zum Beleg an. \\
+		\addlinespace
+		UC2 & Beleg abrufen und ansehen & Kund:in & Nach dem Scannen des QR-Codes wird der Beleg im Browser angezeigt. \\
+		\addlinespace
+		UC3 & Beleg herunterladen oder teilen & Kund:in & Der Beleg wird als PDF gespeichert oder über das Teilen-Menü des Geräts weitergegeben. \\
+		\addlinespace
+		UC4 & Registrieren und anmelden & Kassenbetreiber:in & Ein Konto wird angelegt bzw.\ die Anmeldung erfolgt; Voraussetzung für UC5 bis UC7. \\
+		\addlinespace
+		UC5 & Beleg-Design gestalten & Kassenbetreiber:in & Firmendaten, Logo, Akzentfarbe, Zusatzelemente und angezeigte Spalten werden festgelegt. \\
+		\addlinespace
+		UC6 & Beleg-Designs verwalten & Kassenbetreiber:in & Mehrere Designs (z.\,B. pro Filiale) werden angelegt, bearbeitet und umbenannt. \\
+		\addlinespace
+		UC7 & Ausgestellte Belege einsehen & Kassenbetreiber:in & Alle Belege des Kontos werden aufgelistet; der Firmencode für die Kasse kann abgelesen werden. \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+Die folgenden Tabellen~\ref{tab:anf:uc1}, \ref{tab:anf:uc2} und \ref{tab:anf:uc5} beschreiben ausgewählte Use Cases im Detail.
+UC1 und UC2 bilden gemeinsam den Weg des Belegs von der Kasse zur Kundschaft ab, während UC5 für Kassenbetreiber:innen zentral ist, weil damit das Erscheinungsbild der ausgestellten Belege festgelegt wird.
+
+\begin{table}[htbp]
+	\centering
+	\small
+	\caption{Use Case UC1 -- Beleg ausstellen}\label{tab:anf:uc1}
+	\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}X@{}}
+		\toprule
+		\textbf{Akteur} & Kassierer:in \\
+		\midrule
+		\textbf{Ziel} & Die Kund:in erhält nach dem Einkauf einen digitalen Beleg. \\
+		\addlinespace
+		\textbf{Vorbedingung} & Die Kassenbetreiber:in besitzt ein Konto mit mindestens einem Beleg-Design. Der zugehörige Firmencode wurde an der Kasse hinterlegt (siehe UC7). \\
+		\addlinespace
+		\textbf{Auslöser} & Ein Verkauf ist abgeschlossen. \\
+		\addlinespace
+		\textbf{Hauptablauf} &
+		\begin{cellenum}
+			\item Die Kassierer:in erfasst die Rechnung an der Kasse.
+			\item Der Firmencode ist vom letzten Besuch vorausgefüllt oder wird eingegeben.
+			\item Die Rechnung wird abgeschickt.
+			\item Das System speichert die Rechnung und ordnet sie über den Firmencode dem Konto und dem Beleg-Design zu.
+			\item Das System erzeugt einen QR-Code mit dem Link zum Beleg.
+			\item Die Kasse zeigt den QR-Code an; die Kund:in scannt ihn (weiter mit UC2).
+		\end{cellenum} \\
+		\addlinespace
+		\textbf{Alternativabläufe} &
+		2a: Der Firmencode fehlt. Die Kasse zeigt eine Fehlermeldung, die Rechnung wird nicht gesendet. \newline
+		4a: Die Rechnungsdaten sind ungültig. Das System lehnt die Rechnung ab, die Kasse zeigt eine Meldung mit dem Grund. \newline
+		4b: Das System ist nicht erreichbar. Die Kasse zeigt eine Fehlermeldung statt abzustürzen. \\
+		\addlinespace
+		\textbf{Ergebnis} & Der Beleg ist gespeichert und über den QR-Code abrufbar. \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+	\centering
+	\small
+	\caption{Use Case UC2 -- Beleg abrufen und ansehen}\label{tab:anf:uc2}
+	\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}X@{}}
+		\toprule
+		\textbf{Akteur} & Kund:in \\
+		\midrule
+		\textbf{Ziel} & Den eigenen Beleg ohne Papier und ohne eigene App ansehen. \\
+		\addlinespace
+		\textbf{Vorbedingung} & UC1 wurde durchgeführt. Die Kund:in hat ein Smartphone mit Kamera und Internetzugang. \\
+		\addlinespace
+		\textbf{Auslöser} & Der QR-Code an der Kasse wird gescannt. \\
+		\addlinespace
+		\textbf{Hauptablauf} &
+		\begin{cellenum}
+			\item Die Kund:in scannt den QR-Code mit der Kamera.
+			\item Der Browser öffnet die Belegseite; eine Anmeldung ist nicht nötig.
+			\item Während der Beleg lädt, wird ein Platzhalter angezeigt.
+			\item Das System zeigt den Beleg im Design der Kassenbetreiber:in: Logo, Positionen, Steuern je Steuersatz, Gesamtsumme, Belegnummer, Datum und Signatur-QR-Code.
+			\item Optional wird der Beleg heruntergeladen oder geteilt (UC3).
+		\end{cellenum} \\
+		\addlinespace
+		\textbf{Alternativabläufe} &
+		2a: Der Link ist ungültig oder der Beleg nicht vorhanden. Es erscheint eine verständliche Fehlermeldung statt einer leeren Seite. \\
+		\addlinespace
+		\textbf{Ergebnis} & Die Kund:in sieht den vollständigen Beleg. \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+	\centering
+	\small
+	\caption{Use Case UC5 -- Beleg-Design gestalten}\label{tab:anf:uc5}
+	\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}X@{}}
+		\toprule
+		\textbf{Akteur} & Kassenbetreiber:in \\
+		\midrule
+		\textbf{Ziel} & Die Belege passen zum Erscheinungsbild des Unternehmens. \\
+		\addlinespace
+		\textbf{Vorbedingung} & Die Kassenbetreiber:in ist angemeldet (UC4). \\
+		\addlinespace
+		\textbf{Auslöser} & Ein neues Design soll angelegt oder ein bestehendes geändert werden. \\
+		\addlinespace
+		\textbf{Hauptablauf} &
+		\begin{cellenum}
+			\item Die Gestaltungsseite wird geöffnet.
+			\item Firmendaten werden eingegeben, ein Logo hochgeladen und eine Akzentfarbe gewählt.
+			\item Zusatzelemente (Text oder Bild) werden hinzugefügt und ausgerichtet.
+			\item Optional werden Einzelpreise oder andere Spalten ausgeblendet.
+			\item Eine Vorschau zeigt den Beleg nach jeder Änderung sofort an.
+			\item Die Gestaltung wird gespeichert.
+			\item Das System prüft die Pflichtfelder, speichert das Design und zeigt eine Bestätigung.
+		\end{cellenum} \\
+		\addlinespace
+		\textbf{Alternativabläufe} &
+		7a: Ein Pflichtfeld (z.\,B. Firmenname) fehlt. Das Feld wird markiert, es wird nichts gespeichert. \\
+		\addlinespace
+		\textbf{Ergebnis} & Das Design ist gespeichert. Alle künftigen Belege mit dem zugehörigen Firmencode erscheinen in diesem Design, sowohl in der Web-Ansicht als auch im PDF. \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------------------------
+\subsection{User Stories}\label{sec:anf:us}
+
+Eine User Story beschreibt eine Anforderung aus Sicht der Person, die davon profitiert.
+Sie folgt der Form „Als \emph{Rolle} möchte ich \emph{Ziel}, damit \emph{Nutzen}“ (vgl.\ \cite{cohn2004}).
+Zu jeder Story gehören Akzeptanzkriterien, die festlegen, wann sie als erfüllt gilt.
+Sie sind so formuliert, dass sie am fertigen Produkt überprüft werden können.
+
+Die User Stories wurden während der Entwicklung auf einem Kanban-Board geführt und den Sprints zugeordnet, in denen sie umgesetzt wurden.
+Für diesen Abschnitt sind sie nach Rollen geordnet (Tabellen~\ref{tab:anf:us-kunde}, \ref{tab:anf:us-kassierer} und \ref{tab:anf:us-betreiber}) und im Endstand dargestellt: Stories, die im Lauf des Projekts erweitert oder ersetzt wurden, erscheinen nur in ihrer letzten Fassung.
+Jede Story verweist auf den Use Case, zu dem sie gehört.
+Rein technische Aufgaben, etwa automatisierte Tests oder der Aufbau der Datenübertragungsobjekte, sind keine User Stories und werden in Kapitel~\ref{chapter:umsetzung} beschrieben.
+
+{\small\setstretch{1}
+\begin{xltabular}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X l@{}}
+	\caption{User Stories der Rolle Kund:in}\label{tab:anf:us-kunde} \\
+	\toprule
+	\textbf{ID} & \textbf{User Story} & \textbf{Akzeptanzkriterien} & \textbf{UC} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\textbf{ID} & \textbf{User Story} & \textbf{Akzeptanzkriterien} & \textbf{UC} \\
+	\midrule
+	\endhead
+	\bottomrule
+	\endfoot
+	US-K1 &
+	Als Kund:in möchte ich den QR-Code mit der Handykamera scannen und direkt auf meinen Beleg gelangen, damit ich keine eigene App installieren muss. &
+	\begin{cellitem}
+		\item Der QR-Code enthält einen Link, der genau diesen Beleg öffnet.
+		\item Der Link funktioniert ohne Anmeldung.
+	\end{cellitem} & UC2 \\
+	\addlinespace
+	US-K2 &
+	Als Kund:in möchte ich meinen Beleg im Browser meines Handys sehen, damit ich weiß, was ich gekauft habe, ohne einen Papierbeleg zu brauchen. &
+	\begin{cellitem}
+		\item Der Beleg zeigt alle Positionen mit Menge und Preis, die Gesamtsumme, Belegnummer und Datum.
+		\item Kundendaten erscheinen, wenn sie vorhanden sind.
+		\item Das Logo des Unternehmens wird angezeigt.
+		\item Der Beleg ist am Smartphone ohne seitliches Scrollen lesbar.
+	\end{cellitem} & UC2 \\
+	\addlinespace
+	US-K3 &
+	Als Kund:in möchte ich sehen, welcher Steuersatz für welchen Artikel gilt, damit der Beleg vollständig und nachvollziehbar ist. &
+	\begin{cellitem}
+		\item Jede Position zeigt den Steuerbuchstaben ihres Steuersatzes.
+		\item Die Steuer wird je Steuersatz zusammengefasst ausgewiesen.
+	\end{cellitem} & UC2 \\
+	\addlinespace
+	US-K4 &
+	Als Kund:in möchte ich den Beleg über einen einzigen „Teilen“-Button weitergeben oder speichern, damit ich ihn aufbewahren oder weiterleiten kann. &
+	\begin{cellitem}
+		\item Der Button öffnet das Teilen-Menü des Geräts.
+		\item Ohne Teilen-Menü wird das PDF heruntergeladen.
+		\item Das PDF enthält dieselben Angaben und dasselbe Design wie die Web-Ansicht.
+	\end{cellitem} & UC3 \\
+	\addlinespace
+	US-K5 &
+	Als Kund:in möchte ich beim Laden einen Ladezustand und bei Problemen eine verständliche Meldung sehen, damit die Seite nie unerklärt leer bleibt. &
+	\begin{cellitem}
+		\item Während des Ladens wird ein Platzhalter angezeigt.
+		\item Bei einem ungültigen oder nicht erreichbaren Beleg erscheint eine Fehlermeldung.
+	\end{cellitem} & UC2 \\
+\end{xltabular}
+}
+
+{\small\setstretch{1}
+\begin{xltabular}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X l@{}}
+	\caption{User Stories der Rolle Kassierer:in}\label{tab:anf:us-kassierer} \\
+	\toprule
+	\textbf{ID} & \textbf{User Story} & \textbf{Akzeptanzkriterien} & \textbf{UC} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\textbf{ID} & \textbf{User Story} & \textbf{Akzeptanzkriterien} & \textbf{UC} \\
+	\midrule
+	\endhead
+	\bottomrule
+	\endfoot
+	US-S1 &
+	Als Kassierer:in möchte ich eine Rechnung absenden und danach sofort einen QR-Code angezeigt bekommen, damit die Kund:in den Beleg mit dem Handy abrufen kann. &
+	\begin{cellitem}
+		\item Nach dem Absenden erscheint der QR-Code zur Rechnung auf dem Bildschirm.
+		\item Der erzeugte Beleg erscheint im Design des zugeordneten Unternehmens.
+	\end{cellitem} & UC1 \\
+	\addlinespace
+	US-S2 &
+	Als Kassierer:in möchte ich einen Firmencode eingeben, damit meine Kasse eindeutig dem Konto meines Unternehmens zugeordnet ist. &
+	\begin{cellitem}
+		\item Fehlt der Code, erscheint eine Fehlermeldung, bevor die Rechnung gesendet wird.
+		\item Der Code wird gespeichert und beim nächsten Besuch vorausgefüllt.
+	\end{cellitem} & UC1 \\
+	\addlinespace
+	US-S3 &
+	Als Kassierer:in möchte ich eine verständliche Meldung sehen, wenn eine Rechnung nicht übermittelt werden kann, damit ich weiß, dass kein digitaler Beleg erstellt wurde. &
+	\begin{cellitem}
+		\item Wird die Rechnung abgelehnt, erscheint eine Meldung mit dem Grund.
+		\item Ist das System nicht erreichbar, erscheint eine Meldung statt eines Absturzes.
+	\end{cellitem} & UC1 \\
+\end{xltabular}
+}
+
+{\small\setstretch{1}
+\begin{xltabular}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.1cm}@{}}
+	\caption{User Stories der Rolle Kassenbetreiber:in}\label{tab:anf:us-betreiber} \\
+	\toprule
+	\textbf{ID} & \textbf{User Story} & \textbf{Akzeptanzkriterien} & \textbf{UC} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\textbf{ID} & \textbf{User Story} & \textbf{Akzeptanzkriterien} & \textbf{UC} \\
+	\midrule
+	\endhead
+	\bottomrule
+	\endfoot
+	US-B1 &
+	Als Kassenbetreiber:in möchte ich ein Konto anlegen und mich anmelden können, damit meine Designs und Belege meinem Unternehmen zugeordnet bleiben. &
+	\begin{cellitem}
+		\item Registrierung und Anmeldung sind über eine eigene Seite möglich.
+		\item Nach der Anmeldung wird der „Anmelden“-Button ausgeblendet.
+		\item Nach der Anmeldung sind nur die Daten des eigenen Kontos sichtbar.
+	\end{cellitem} & UC4 \\
+	\addlinespace
+	US-B2 &
+	Als Kassenbetreiber:in möchte ich Logo, Akzentfarbe und Zusatzelemente für meinen Beleg in einem Formular festlegen, damit der Beleg zum Erscheinungsbild meines Unternehmens passt. &
+	\begin{cellitem}
+		\item Das Formular erfasst Firmendaten, Logo, Akzentfarbe und Zusatzelemente.
+		\item Eine Vorschau zeigt den Beleg sofort mit den gewählten Einstellungen.
+		\item Die gespeicherte Gestaltung gilt für alle neuen Belege.
+	\end{cellitem} & UC5 \\
+	\addlinespace
+	US-B3 &
+	Als Kassenbetreiber:in möchte ich bei fehlenden Pflichtfeldern einen Hinweis und nach dem Speichern eine Bestätigung sehen, damit ich weiß, ob meine Eingaben übernommen wurden. &
+	\begin{cellitem}
+		\item Fehlende Pflichtfelder werden markiert, es wird nichts gespeichert.
+		\item Nach erfolgreichem Speichern erscheint eine Erfolgsmeldung.
+	\end{cellitem} & UC5 \\
+	\addlinespace
+	US-B4 &
+	Als Kassenbetreiber:in möchte ich festlegen, ob Einzelpreise auf meinem Beleg angezeigt werden, damit der Beleg nur die Angaben zeigt, die ich zeigen will. &
+	\begin{cellitem}
+		\item Ein Schalter blendet die Einzelpreise ein oder aus.
+		\item Vorschau, Web-Ansicht und PDF übernehmen die Einstellung.
+	\end{cellitem} & UC5 \\
+	\addlinespace
+	US-B5 &
+	Als Kassenbetreiber:in möchte ich, dass mein Logo und meine Zusatzelemente auch im PDF erscheinen, damit der heruntergeladene Beleg genauso aussieht wie die Web-Ansicht. &
+	\begin{cellitem}
+		\item Firmenname und Logo stehen bei mehrseitigen Belegen auf jeder Seite.
+		\item Zusatzelemente erscheinen mit ihrer gewählten Ausrichtung.
+	\end{cellitem} & UC5 \\
+	\addlinespace
+	US-B6 &
+	Als Kassenbetreiber:in möchte ich alle meine Beleg-Designs sehen, bearbeiten und umbenennen, damit ich z.\,B. verschiedene Filialen unterschiedlich gestalten kann. &
+	\begin{cellitem}
+		\item Alle Designs des Kontos werden aufgelistet.
+		\item Ein bestehendes Design kann geöffnet, geändert und umbenannt werden.
+	\end{cellitem} & UC6 \\
+	\addlinespace
+	US-B7 &
+	Als Kassenbetreiber:in möchte ich alle bisher ausgestellten Belege in einer Liste sehen, damit ich den Überblick über meine Verkäufe behalte. &
+	\begin{cellitem}
+		\item Jeder Beleg wird mit Datum und Summe angezeigt.
+		\item Es erscheinen nur die Belege des angemeldeten Kontos.
+	\end{cellitem} & UC7 \\
+	\addlinespace
+	US-B8 &
+	Als Kassenbetreiber:in möchte ich, dass jeder Beleg die gesetzlichen Pflichtangaben korrekt enthält, damit meine Belege den Vorgaben der \gls{rksv} entsprechen. &
+	\begin{cellitem}
+		\item Der Beleg zeigt einen eigenen QR-Code mit der kassensicheren Signatur.
+		\item Die Steuersummen entsprechen der Summe der zugehörigen Positionen.
+		\item Die Kassennummer wird aus der Signatur gelesen.
+	\end{cellitem} & UC1, UC2 \\
+\end{xltabular}
+}
+
+Dass die Anforderungen nicht von Beginn an feststanden, zeigt sich an zwei Stories deutlich.
+Im zweiten Sprint wählten Kassierer:innen das Unternehmen noch aus einer Liste aller Firmen aus.
+Mit der Einführung von Nutzerkonten im dritten Sprint war das nicht mehr sinnvoll, weil jede Kasse damit alle Unternehmen hätte sehen können.
+Die Auswahlliste wurde deshalb durch die Eingabe eines Firmencodes ersetzt (US-S2).
+Ähnlich gab es für Kund:innen anfangs getrennte Wege zum Herunterladen und zum Teilen des Belegs, die im zweiten Sprint zu einem einzigen „Teilen“-Button zusammengeführt wurden (US-K4).
+Aus diesen fachlichen Abläufen und Anforderungen ergeben sich in Abschnitt~\ref{sec:anf:schnittstelle} die technischen Festlegungen für die Schnittstelle zur Kasse und das Gesamtsystem.
+
 
 \section{Schnittstelle zur Kasse und Anforderungen an das System}\label{sec:anf:schnittstelle}
 \setauthor{\secondauthor}
 % Inhalt folgt.
-

@@ -1,0 +1,7 @@
+# Build-Einstellungen für latexmk (wird auch von VS Code / LaTeX Workshop verwendet)
+# -shell-escape wird für das plantuml-Paket benötigt (PlantUML-Diagramme im LaTeX-Code).
+$pdflatex = 'pdflatex -shell-escape %O %S';
+
+# Pfad zur PlantUML-JAR-Datei. Bei Bedarf an den eigenen Rechner anpassen
+# oder die Umgebungsvariable PLANTUML_JAR systemweit setzen.
+$ENV{'PLANTUML_JAR'} ||= 'C:/Users/User/AppData/Roaming/JetBrains/Rider2026.2/plugins/plantuml4idea/lib/plantuml-mit-1.2026.8.jar';

@@ -45,6 +45,9 @@
 \usepackage{multicol}
 \usepackage{float}
 \usepackage{array,tabularx,booktabs}
+\usepackage{xltabular} % tabularx-Tabellen, die über mehrere Seiten umbrechen dürfen
+% PlantUML-Diagramme direkt im LaTeX-Code (braucht -shell-escape und PLANTUML_JAR, siehe latexmkrc)
+\usepackage[output=png]{plantuml}
 \usepackage{ragged2e}
 \usepackage{lipsum}
 \usepackage{wrapfig}
@@ -63,6 +66,13 @@
 \setlist[compactenum,3]{label=\roman*., nosep,leftmargin=1.5em,labelwidth=*,align=left}
 \newlist{compactdesc}{description}{3}
 \setlist[compactdesc]{leftmargin=1.5em,labelwidth=*,align=left}
+% Listen innerhalb von Tabellenzellen (ohne zusätzlichen Abstand oben/unten)
+\newlist{cellitemlist}{itemize}{1}
+\setlist[cellitemlist]{label=\textbullet, nosep, leftmargin=1em, labelwidth=*, align=left}
+\newlist{cellenumlist}{enumerate}{1}
+\setlist[cellenumlist]{label=\arabic*., nosep, leftmargin=1.5em, labelwidth=*, align=left}
+\newenvironment{cellitem}{\begin{minipage}[t]{\linewidth}\raggedright\strut\vspace{-\baselineskip}\begin{cellitemlist}}{\end{cellitemlist}\end{minipage}}
+\newenvironment{cellenum}{\begin{minipage}[t]{\linewidth}\raggedright\strut\vspace{-\baselineskip}\begin{cellenumlist}}{\end{cellenumlist}\end{minipage}}
 
 \usepackage{microtype}
 
