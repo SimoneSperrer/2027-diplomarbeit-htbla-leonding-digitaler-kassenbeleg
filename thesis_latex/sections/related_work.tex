@@ -1,12 +1,96 @@
 \section{Rechtlicher Rahmen der Belegerteilung in Österreich}\label{sec:umfeld:recht}
 \setauthor{\secondauthor}
-% Inhalt folgt.
+Die in der Einleitung beschriebene Belegerteilungspflicht nach §~132a der Bundesabgabenordnung (BAO) gilt unabhängig davon, ob ein Betrieb eine Registrierkasse führen muss~\cite{BAO132a}.
+Die Registrierkassenpflicht nach §~131b BAO greift erst ab einem Jahresumsatz von 15.000 Euro je Betrieb, sofern die Barumsätze 7.500 Euro im Jahr überschreiten~\cite{BAO131b}.
+
+Welche Angaben auf einem Beleg stehen müssen, legt das Gesetz fest.
+Dazu gehören eine eindeutige Bezeichnung des Unternehmens, eine fortlaufende Nummer, das Ausstellungsdatum, Menge und handelsübliche Bezeichnung der Waren oder Art und Umfang der Leistung sowie der Betrag der Barzahlung~\cite{BAO132a}.
+Bei einer Registrierkasse mit Sicherheitseinrichtung verlangt die Registrierkassensicherheitsverordnung (RKSV) zusätzlich die Kassenidentifikationsnummer, die Uhrzeit, die nach Steuersätzen getrennten Beträge und den Inhalt eines maschinenlesbaren Codes.
+Dieser Code enthält unter anderem den Signatur- bzw.\ Siegelwert~\cite{RKSV}.
+Die kryptografische Signatur soll sicherstellen, dass aufgezeichnete Barumsätze nicht verändert werden und anhand des Belegs nachprüfbar bleiben~\cite{BAO131b}.
+
+Ein elektronischer Beleg war auch schon vor Oktober 2026 erlaubt, wenn er unmittelbar nach der Zahlung für den Zugriff verfügbar war~\cite{BMFErlass2026}.
+Mit dem Abgabenänderungsgesetz 2025~\cite{AbgAeG2025} wurde diese Regelung präzisiert: Seit dem 1. Oktober 2026 reicht es ausdrücklich aus, wenn Kundinnen und Kunden den Beleg beim Bezahlen vor Ort mit einem Endgerät auslesen können~\cite{BAO132a}.
+Der zugehörige Erlass des Bundesministeriums für Finanzen (BMF) nennt dafür die Übermittlung per E-Mail oder App sowie die Anzeige auf einem Bildschirm.
+Dieser Bildschirm muss den Kundinnen und Kunden zugewandt sein und den Beleg ausreichend lange anzeigen.
+Ein bestimmtes Dateiformat ist nicht vorgeschrieben; PDF- und XML-Dateien werden im Erlass als Beispiele genannt~\cite{BMFErlass2026}.
+
+Der Erlass legt außerdem fest, was bei elektronischen Belegen sonst noch zu beachten ist.
+Die Registrierkasse muss den Beleg direkt beim Bezahlvorgang erstellen und signieren, und die Art der Belegerteilung muss im Aufzeichnungssystem dokumentiert werden.
+Kundinnen und Kunden sowie Organe der Abgabenbehörde können weiterhin einen gedruckten Beleg verlangen -- laut Erlass auch noch nachträglich bis zum Geschäftsschluss desselben Tages~\cite{BMFErlass2026}.
+
+Für das entwickelte System ergibt sich daraus eine klare Aufgabenteilung.
+Die Registrierkasse erstellt und signiert den Beleg weiterhin selbst.
+Das Backend übernimmt die Belegdaten samt Signatur, speichert sie und gibt der Kasse einen Link sowie einen QR-Code zurück, über den Kundinnen und Kunden den Beleg vor Ort mit dem Smartphone abrufen können.
+Das zugehörige PDF wird erst bei Bedarf erzeugt.
 
 \section{Bestehende Lösungen für digitale Kassenbelege}\label{sec:umfeld:loesungen}
 \setauthor{\firstauthor}
 % Inhalt folgt.
+% TODO Simone: Besonderheit unseres Systems ausarbeiten.
+%   Im Abstract und in der Zusammenfassung steht, dass die Personalisierung der Belege eine Besonderheit
+%   des Projekts ist. Das stimmt nur, wenn andere Lösungen das nicht oder nur eingeschränkt anbieten.
+%   Dieser Vergleich muss das zeigen. Falls nicht, den Satz im Abstract und in der Zusammenfassung neutral formulieren.
+%   1. Auswahl: welche Lösungen verglichen werden und warum genau diese
+%      (mögliche Kandidaten, noch zu prüfen: anybill, epap, fiskaly)
+%   2. Kriterien, zum Beispiel:
+%      - Wie kommt der Beleg zu den Kundinnen und Kunden (QR-Code, E-Mail, App)?
+%      - Ist ein Konto oder eine App nötig?
+%      - Gibt es einen PDF-Download?
+%      - Lässt sich der Beleg personalisieren, und wie weit?
+%      - Ist die Lösung für Österreich geeignet (RKSV)?
+%   3. Vergleich: Tabelle und erklärender Text
+%   4. Fazit: was den anderen Lösungen fehlt und was unser System anders macht
+%   Quellen: Herstellerseiten mit Zugriffsdatum
 
 \section{Forschungsstand zu papierlosen Belegen}\label{sec:umfeld:forschung}
-\setauthor{\firstauthor}
-% Inhalt folgt.
+\setauthor{\secondauthor}
+Nicht nur Österreich, sondern auch andere europäische Länder minimieren den automatischen Druck von Papierbelegen.
+In Frankreich dürfen Kassen- und Kartenzahlungsbelege seit dem 1. August 2023 bis auf wenige gesetzliche Ausnahmen nur noch auf Wunsch der Kundinnen und Kunden gedruckt werden~\cite{INC2023}.
+Laut Angaben des französischen Wirtschaftsministeriums wurden zuvor jedes Jahr rund 12,5 Milliarden Kassenbelege gedruckt, zusammen mit Kartenzahlungsbelegen und Gutscheinen rund 30 Milliarden~\cite{EcoGouv2023,DGCCRF2023}.
+In Deutschland beschloss der Bundestag am 11. Dezember 2026 ein Gesetz zur Fortentwicklung von Kassenaufzeichnungen.
+Ab 2028 soll dort eine elektronische Belegbereitstellungspflicht die bisherige Papierbelegpflicht ersetzen.
+Unternehmen können dabei aber wählen, ob sie elektronische Belege oder Papierbelege ausgeben~\cite{Bundestag2026}.
+
+Im deutschsprachigen Handel ist der digitale Kassenbeleg bereits verbreitet.
+Für die EHI-Studie \glqq{}Technologie-Trends im Handel 2025\grqq{} wurden IT-Verantwortliche aus 119 Handelsunternehmen im D-A-CH-Raum persönlich befragt.
+Laut der veröffentlichten Auswertung boten 2025 bereits 72 Prozent der befragten Unternehmen digitale Kassenbelege an oder erprobten sie, während es 2023 noch 53 Prozent waren.
+Weitere 20 Prozent hatten konkrete Pläne für die nächsten drei Jahre~\cite{EHITrends2025,EHIPresse2025}.
+In der Studie \glqq{}Checkout-Trends 2026\grqq{} unter 50 Handelsunternehmen im D-A-CH-Raum stimmten 92 Prozent der Befragten zu, dass digitale Kassenbelege künftig die gedruckten Belege ersetzen werden~\cite{EHICheckout2026,EHIPresse2026}.
+
+Wie Kundinnen und Kunden auf diese Umstellung reagieren, zeigt eine Umfrage aus Frankreich.
+Im Mai 2024 befragte OpinionWay im Auftrag des Handelsverbands Perifem eine für die französische Bevölkerung ab 18 Jahren repräsentative Stichprobe von 1.056 Personen.
+Rund neun Monate nach der Gesetzesänderung befürworteten 75 Prozent die neue Regelung, und 41 Prozent verlangten seltener einen Papierbeleg als zuvor.
+Im Lebensmittelhandel gaben dennoch 63 Prozent an, weiterhin einen Papierbeleg zu verlangen -- davon 44 Prozent unabhängig vom Betrag und 19 Prozent ab bestimmten Beträgen~\cite{OpinionWay2024}.
+Wie schwer sich solche Gewohnheiten ändern lassen, zeigt ein 2025 veröffentlichtes Feldexperiment.
+Darin erhielten Stammkundinnen und Stammkunden einer lettischen Handelskette E-Mails, die sie zum Umstieg auf digitale Belege aufforderten.
+Dadurch stieg die Nutzung digitaler Belege jedoch um höchstens 0,5 Prozentpunkte.
+Allerdings öffneten nur 8,6 Prozent der Empfängerinnen und Empfänger diese E-Mails.
+Die Autorinnen und Autoren empfehlen daher, solche E-Mail-Aktionen mit einem zusätzlichen Nutzen für die Kundschaft zu verbinden~\cite{Saulitis2025}.
+
+Gründe für die langsame Verbreitung digitaler Belege liefert ein Bericht der Auto-ID Labs von ETH Zürich und Universität St.~Gallen aus dem Jahr 2019.
+Er stützt sich auf eine nicht repräsentative Online-Umfrage unter 239 Personen in der Schweiz, Interviews mit zwölf Fachleuten und einen Workshop.
+Als zentrale Hürden nennt der Bericht den Widerstand des Handels, Datenschutzbedenken, fehlende Standards und Infrastruktur sowie die Gewohnheit vieler Menschen, Papierbelege zu bevorzugen.
+In der Umfrage wurden Datenschutz, Datenmissbrauch und Datendiebstahl als größte Risiken digitaler Belege bewertet~\cite{Fuchs2019}.
+Eine Nutzerstudie von Ho et~al.\ zeigt hingegen, dass ein digitaler Beleg trotz längerer Abwicklung positiv ankommen kann.
+Bezahlen und Belegabruf am Smartphone dauerten dort bis zu 60 Prozent länger als Barzahlung mit Papierbeleg, dennoch empfanden die Testpersonen den digitalen Beleg als nützlich und sogar zeitsparend~\cite{Ho2013}.
+Einen möglichen Zusatznutzen beschreiben Pilz et~al.\ mit einer App, die aus digitalen Belegen eine Rückmeldung zur Klimawirkung von Lebensmitteleinkäufen erstellt.
+Mit nur acht Testpersonen zeigt diese Studie allerdings vor allem, dass die Idee technisch umsetzbar ist~\cite{Pilz2022}.
+
+Aus der französischen Umfrage geht auch hervor, über welchen Weg Befragte einen digitalen Beleg am liebsten erhalten.
+Bei möglicher Mehrfachnennung wählten 48 Prozent die Zustellung per E-Mail und 32 Prozent den Weg über eine Kundenkarte, aber nur 6 Prozent einen QR-Code.
+Gleichzeitig störte es 58 Prozent, dem Kassenpersonal persönliche Daten zu nennen, und 56 Prozent empfanden die Angabe von Kontaktdaten an der Kasse als Zeitverlust~\cite{OpinionWay2024}.
+Der am häufigsten gewünschte Weg per E-Mail verlangt also genau jene Datenweitergabe, die mehr als die Hälfte der Befragten stört.
+
+Ein weiteres Forschungsthema sind die Chemikalien im Thermopapier herkömmlicher Kassenbelege.
+Die Schweiz verbot im Jahr 2020 die Farbentwickler Bisphenol A (BPA) und Bisphenol S (BPS) in Thermopapier.
+Laut einer Untersuchung von Demierre et~al.\ sank der Anteil BPA-haltiger Thermopapiere zwischen 2013/14 und 2021 von 82,2 auf 10,8 Prozent.
+Der Anteil von BPS stieg trotz des Verbots von 3,1 auf 19,1 Prozent.
+Am häufigsten kam 2021 mit 60,3 Prozent der Ersatzstoff Pergafast 201 vor.
+Insgesamt bewerten die Autorinnen und Autoren das Verbot als wirksam und halten den Ersatz von BPA durch weniger schädliche Stoffe für machbar~\cite{Demierre2024}.
+Eine unabhängige Ökobilanz zum direkten Vergleich von Papier- und Digitalbelegen sowie Studien zur Akzeptanz in Österreich seit Oktober 2026 wurden bei der Recherche für diese Arbeit nicht gefunden.
+
+Für das entwickelte System ergibt sich daraus ein klares Ziel.
+Über den QR-Code benötigen Kundinnen und Kunden weder eine E-Mail-Adresse noch ein Benutzerkonto oder eine Kundenkarte und müssen an der Kasse keine persönlichen Daten angeben.
+Da der QR-Code in der französischen Umfrage nur von wenigen bevorzugt wurde, muss der Abruf des Belegs im Browser einfach sein und ohne zusätzliche Schritte funktionieren.
 

@@ -1,7 +1,25 @@
-Seit dem 1. Oktober 2026 dürfen Unternehmen in Österreich Kassenbelege auch digital zur Verfügung stellen. Dies kann etwa durch einen QR-Code oder einen Link erfolgen.
-Bisher überwiegen jedoch die Papierbelege. Diese verursachen Abfall und gehen leicht verloren. Werden sie später für einen Umtausch oder einen Garantiefall benötigt, sind sie oft nicht mehr auffindbar. Im Zuge dieser Diplomarbeit wurde in Zusammenarbeit mit der BMD Systemhaus GesmbH ein System für digitale Kassenbelege entwickelt.
+In Österreich müssen Unternehmen nach §~132a der Bundesabgabenordnung (BAO) bei Barzahlungen grundsätzlich einen Beleg ausstellen.
+Auch Zahlungen mit Bankomat- oder Kreditkarte gelten als Barzahlung~\cite{BAO132a}.
+Seit dem 1. Oktober 2026 ist die elektronische Belegerteilung einfacher möglich: Es genügt nun, wenn Kundinnen und Kunden den Beleg beim Bezahlen vor Ort mit einem Endgerät auslesen können~\cite{BAO132a}, etwa über einen QR-Code~\cite{BMF2026}.
+Ein Papierbeleg kann aber weiterhin verlangt werden~\cite{BAO132a}.
 
-Die Kasse sendet beim Erstellen des Belegs die Daten an das Backend und erhält den Link oder den QR-Code für den Kassenbeleg zurück, der anschließend den Kundinnen und Kunden bereitgestellt wird. Der Link führt zur Webanwendung. Dort lässt sich der Beleg ansehen, als PDF herunterladen oder weiterleiten. Das Backend von Miriam Gnadlinger basiert auf Quarkus (Java) und einer PostgreSQL-Datenbank. Es speichert die Belege und vergibt jedem eine eindeutige Kennung. Außerdem generiert es den QR-Code sowie das PDF und stellt beides bereit. Das Angular-Frontend von Simone Sperrer ist eine Webanwendung, in der alle Belege dargestellt werden. Darüber hinaus können Kassenbetreiberinnen oder Kassenbetreiber über eine Personalisierungsoberfläche ihre Belege individuell gestalten. Für das Projekt bildet eine Dummy-Kasse eine echte Registrierkasse nach und übermittelt reale Beleg-XML-Dateien an das Backend.
+Laut Schätzungen, die das Bundesministerium für Finanzen nennt, werden in Österreich jeden Tag rund 1.500 Kilometer Rechnungen gedruckt~\cite{BMF2026}.
+Im Alltag hat der Papierbeleg jedoch Nachteile.
+Die Arbeiterkammer Wien empfiehlt, Rechnungen für einen möglichen Umtausch aufzubewahren~\cite{AKWienUmtausch}.
+In einer französischen Umfrage aus dem Jahr 2024 gaben aber 56 Prozent der Befragten an, schon einmal Mühe gehabt zu haben, einen Papierbeleg wiederzufinden.
+46 Prozent hatten Probleme beim Umtausch und 41 Prozent verloren einen Garantieanspruch.
+Bei digitalen Belegen lagen diese Werte mit 45, 37 und 35 Prozent jeweils darunter~\cite{OpinionWay2024}.
+Auch bei der Entsorgung ist Thermopapier gesondert zu behandeln: Kassenbons gehören laut deutschem Umweltbundesamt in den Restmüll, weil sich sonst bedenkliche Stoffe im Altpapier verteilen können~\cite{UBA2020}.
+Ein digitaler Beleg lässt sich dagegen speichern und bei Bedarf wieder aufrufen.
+Laut Gesetz muss er direkt nach dem Bezahlen verfügbar sein~\cite{BAO132a}.
+Damit er im Alltag genutzt wird, soll er sich außerdem ohne viel Aufwand am Smartphone anzeigen lassen.
 
-Eine Besonderheit des Projektes ist, dass es Kassenbetreiberinnen und Kassenbetreiber die Möglichkeit bietet ihre Belege zu personalisieren. In der Weboberfläche kann der Kassenbeleg mit eigenem Logo, Firmendaten und Akzentfarbe personalisiert werden. Zusätzlich können Bild- und Textelemente auf dem Beleg platziert werden. Die Personalisierung wird mittels eines Personalisierungscodes der jeweiligen Kasse zugeordnet.
-Das Ergebnis des praktischen Teils ist ein funktionsfähiger Prototyp, der den gesamten Ablauf von der Kasse bis zur Anzeige des Kassenbeleges auf dem Mobilgerät, einschließlich der PDF-Erstellung, abdeckt. Die Funktionalität dieses Prototyps wird durch automatisierte Tests geprüft. Für Vorführungen steht ein Docker-Image bereit, das automatisch über GitHub Actions gebaut wird.
+Genau hier setzt diese Diplomarbeit an.
+Sie entstand in Zusammenarbeit mit der BMD Systemhaus GesmbH in Steyr, einem österreichischen Hersteller von Unternehmenssoftware~\cite{BMD2026}.
+Laut Projektbeschreibung soll aus bereits vorhandenen Rechnungsdaten, etwa aus BMD NTCS, automatisch ein digitaler Kassenbeleg erzeugt und über einen QR-Code bereitgestellt werden~\cite{BMDProjekt2026}.
+Eine Schnittstelle zur Weitergabe dieser Daten war im Juli 2026 aber noch nicht vorhanden~\cite{Protokoll20260707}.
+
+Ziel der Arbeit ist es daher, einen Prototyp zu entwickeln, der den gesamten Ablauf von der Kasse bis zur Anzeige des Belegs auf dem Smartphone abdeckt.
+Außerdem sollen Kassenbetreiberinnen und Kassenbetreiber das Aussehen ihrer Belege selbst gestalten können.
+% TODO: Platzhalter im folgenden Satz ersetzen
+Darüber hinaus wird untersucht, [konkrete Forschungsfrage / Evaluierung von Backend und Frontend ergänzen].
